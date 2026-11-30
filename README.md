@@ -23,6 +23,7 @@
 - `sql/ui-6.8.1-m/liquibase-meta.sql`：UI 首启前预建的 16 张 Liquibase 元数据表
 - `src/`：Liquibase 扩展、验证工具、元数据探针
 - `ui/`：官方 UI 适配（`adapter.jar`、源码、构建与启动脚本）
+- `ui/demo/expense-approval.bpmn20.xml`：双分支演示流程（金额 ≥1000 走经理审批→财务归档，否则走备案）
 - `config/`：Spring Boot 配置示例
 - `resources-m/`、`resources-apg/`：`META-INF/services` 服务文件（M 库只用 m 目录）
 
@@ -33,4 +34,5 @@
 - 8.0 / lctn=0 与 lctn=1 / 预建 45 表 + `off`：首跑与重启均 SUCCESS
 - lctn=1 + 自动建表：不可用（6.8.1 首次启动失败，8.0 重启失败）
 - 官方 UI 6.8.1 / M / lctn=0 / adapter + 预建 16 表：8 个引擎全部就绪，87 表，changelog 1/2/3/8/5/2/15/2，登录、发起并完成流程、建模器建模型均通过，0 ERROR
+- 官方 UI 演示流程 `ui/demo/expense-approval.bpmn20.xml`：amount=1500 走 manager→archive→endHigh，amount=200 走 filing→endLow，两次运行在 `ACT_HI_ACTINST` 中互不串支
 - 驱动：506.0.0.b058 与 507 安装包自带 `driver/gaussdbjdbc.jar` 在上述场景行为一致
