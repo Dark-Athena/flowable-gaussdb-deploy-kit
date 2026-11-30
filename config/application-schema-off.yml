@@ -1,0 +1,16 @@
+# Scenario: pre-created schema, lower_case_table_names=0 or 1 (universal)
+# Requires: all tables from sql/flowable-6.8.1-m (or sql/flowable-8.0-m) applied first.
+# "off" is not a documented value: Flowable 6.8.1/8.0 treats any unknown value
+# as "do nothing" in SchemaOperationsProcessEngineBuild, so no DDL, no version
+# check and no Liquibase runs. Do not change it to true/false on lctn=1.
+spring:
+  datasource:
+    driver-class-name: com.huawei.gaussdb.jdbc.Driver
+    url: jdbc:gaussdb://HOST:PORT/DBNAME
+    username: USER
+    password: PASSWORD
+
+flowable:
+  database-schema-update: "off"
+  async-executor-activate: true
+  history-level: full

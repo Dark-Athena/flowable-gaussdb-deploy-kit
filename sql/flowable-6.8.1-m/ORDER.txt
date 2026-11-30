@@ -1,0 +1,22 @@
+Execute order for Flowable 6.8.1 M-mode pre-created schema (45 tables total).
+common.sql MUST run first: every other script inserts a row into ACT_GE_PROPERTY.
+engine.sql needs ACT_RU_VARIABLE (variable.sql); history.sql needs ACT_HI_VARINST etc.
+
+01 common.sql
+02 identity.sql
+03 identitylink.sql
+04 entitylink.sql
+05 eventsubscription.sql
+06 task.sql
+07 variable.sql
+08 job.sql
+09 batch.sql
+10 engine.sql
+11 variable.history.sql
+12 task.history.sql
+13 identitylink.history.sql
+14 entitylink.history.sql
+15 history.sql
+16 eventregistry.sql
+
+Files under liquibase-only/ are NOT part of this order.

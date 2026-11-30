@@ -1,0 +1,15 @@
+# Scenario: 6.8.1 automatic schema on lower_case_table_names=0
+# Requires: GaussMLiquibaseDatabase on classpath + pre-created
+#           FLW_EV_DATABASECHANGELOGLOCK (see sql/flowable-6.8.1-m/liquibase-only/).
+spring:
+  datasource:
+    driver-class-name: com.huawei.gaussdb.jdbc.Driver
+    url: jdbc:gaussdb://HOST:PORT/DBNAME
+    username: USER
+    password: PASSWORD
+
+flowable:
+  database-schema-update: true
+  # database-schema / database-catalog: leave empty unless you really need them
+  async-executor-activate: true
+  history-level: full

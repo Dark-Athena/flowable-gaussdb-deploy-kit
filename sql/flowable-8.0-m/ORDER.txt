@@ -1,0 +1,11 @@
+Execute order for Flowable 8.0 M-mode pre-created schema.
+01-common.sql MUST run first (creates ACT_GE_PROPERTY and inserts common.schema.version);
+03-history.sql and 04-eventregistry.sql insert their own schema.version rows, so they must follow 01.
+
+01-common.sql      (20 tables: ACT_GE_*, ACT_RU_JOB*, ACT_RU_TASK, ACT_RU_VARIABLE, links, FLW_RU_BATCH*)
+02-engine.sql      (7 tables: ACT_RE_*, ACT_RU_EXECUTION/ACTINST, ACT_EVT_LOG, ACT_PROCDEF_INFO)
+03-history.sql     (5 tables: ACT_HI_ACTINST/ATTACHMENT/COMMENT/DETAIL/PROCINST)
+04-eventregistry.sql (4 tables: FLW_EVENT_*, FLW_CHANNEL_DEFINITION)
+05-identity.sql    (9 tables: ACT_ID_*, only needed when the IDM engine is enabled)
+
+Without IDM: 36 tables (30 ACT + 6 FLW). With IDM: 45 tables.
